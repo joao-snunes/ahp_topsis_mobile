@@ -1,4 +1,4 @@
-# Planejamento — Fase 2 (Desenvolvimento + Testes)
+﻿# Planejamento — Fase 2 (Desenvolvimento + Testes)
 
 Entrega: **11/12/2026**. Base: o que foi entregue na Fase 1 —
 [requisitos funcionais](requisitos-funcionais.md),
@@ -8,6 +8,19 @@ modelagem; se algo precisar mudar, combine no grupo e atualize a modelagem no me
 
 Cada tarefa vira uma branch (`feature/<nome>`) e um pull request revisado por outra
 pessoa. Nenhum commit leva a assinatura de co-autoria do Claude.
+
+## Andamento
+
+| Tarefa | Responsável | Situação |
+| --- | --- | --- |
+| T0 Setup do projeto + modelos | João | ✅ Concluída (PR #2) |
+| T1 JSON remoto | João | ✅ Concluída (PR #3). URL: `https://raw.githubusercontent.com/joao-snunes/ahp_topsis_mobile/main/remote/catalog.json`. Fontes em [fontes-dos-dados.md](fontes-dos-dados.md) |
+| T2 Camada de dados | João | ✅ PR #4 |
+| T3 a T10 | ver divisão abaixo | ⏳ A fazer |
+
+**Decisão pendente do grupo:** as fotos dos produtos (`imageUrl`) são URLs, e o Compose
+não carrega imagem da internet sozinho. As telas T7 e T9 precisam de uma biblioteca de
+imagem (sugestão: Coil), que está fora da stack combinada.
 
 ---
 
@@ -25,7 +38,7 @@ flowchart LR
     T7["T7 Telas: Splash,<br/>Categorias, Produtos, Detalhe"]
     T8["T8 Telas: Pesos AHP,<br/>Avaliação, Resumo"]
     T9["T9 Telas: Ranking,<br/>Detalhes do cálculo"]
-    T10["T10 Testes funcionais,<br/>usabilidade e apresentação"]
+    T10["T10 Testes funcionais<br/>e roteiro da demonstração"]
 
     T0 --> T2 & T3 & T4 & T5 & T6
     T1 -.->|"URL real"| T2
@@ -35,9 +48,8 @@ flowchart LR
 ```
 
 - **T0 bloqueia todo o código** e deve entrar primeiro (idealmente até 06/12).
-- **T1 não depende de código** e começa já. A camada de dados pode ser feita com um JSON
-  de exemplo enquanto o real não fica pronto.
-- T2, T3, T4 e T6 rodam em paralelo depois do T0.
+- T0 e T1 já estão na `main`.
+- T2, T3, T4 e T6 rodam em paralelo.
 - T5 pode começar junto com T2–T4, programando contra as assinaturas da seção 5 da
   modelagem, e integra quando os motores entrarem.
 - As três tarefas de telas rodam em paralelo depois do T5.
@@ -131,12 +143,11 @@ RF15–RF18 e RF23. Vencedor em destaque, empates, "Nova avaliação". O gráfic
 ser feito com `Canvas` do Compose ou barras com `Box`, porque biblioteca de gráficos
 está fora da stack.
 
-### T10 — Testes funcionais, usabilidade e apresentação
+### T10 — Testes funcionais e roteiro da demonstração
 
 - Roteiro de teste funcional cobrindo cada RF essencial (passou / falhou).
-- Teste de usabilidade com 3–5 pessoas de fora do grupo, anotando dificuldades.
 - Teste sem internet (RF03) e com JSON inválido (RF24).
-- Slides e roteiro da demonstração.
+- Roteiro da demonstração prática.
 
 ---
 
@@ -144,10 +155,10 @@ está fora da stack.
 
 | Pessoa | Primeiro | Depois |
 | --- | --- | --- |
-| João | T0 Setup + modelos | T2 Camada de dados, depois integração e revisão de PRs |
-| Pessoa 2 | T1 JSON remoto | T7 Telas Splash → Detalhe |
+| João | T0 Setup + modelos ✅, T1 JSON remoto ✅ | T2 Camada de dados, depois integração e revisão de PRs |
+| Pessoa 2 | T7 Telas Splash → Detalhe (o layout pode ser adiantado com dados de exemplo antes do T5) | Apoio no T8 |
 | Pessoa 3 | T3 AhpEngine | T8 Telas (Pesos AHP) |
 | Pessoa 4 | T4 TopsisEngine | T9 Telas Ranking e Detalhes |
 | Pessoa 5 | T5 ViewModel + navegação | T8 Telas (Avaliação e Resumo) |
-| Pessoa 6 | T6 Tema, textos e formatação | T10 Testes e apresentação |
+| Pessoa 6 | T6 Tema, textos e formatação | T10 Testes funcionais e roteiro da demonstração |
 
