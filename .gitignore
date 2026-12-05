@@ -1,4 +1,20 @@
+# Contexto local de IA: cada membro mantém a sua versão
 AGENTS.md
 CLAUDE.md
 CLAUDE.local.md
 .claude/
+
+# Android Studio / Gradle
+.gradle/
+.kotlin/
+build/
+/local.properties
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+.DS_Store
+
+# Editores pessoais
+.obsidian/
