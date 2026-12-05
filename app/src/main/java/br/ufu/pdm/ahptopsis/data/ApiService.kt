@@ -10,7 +10,7 @@ interface ApiService {
     suspend fun getCatalog(): CatalogDto
 
     companion object {
-        // JSON estático hospedado no próprio repositório (branch main), só leitura.
+        // JSON estático hospedado no próprio repositório (branch main).
         private const val BASE_URL =
             "https://raw.githubusercontent.com/joao-snunes/ahp_topsis_mobile/main/"
 

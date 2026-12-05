@@ -9,7 +9,7 @@ data class DecisionResult(
     val isTie: Boolean
 )
 
-// Guarda os valores intermediários porque a tela "Detalhes do cálculo" mostra esses números.
+// Guarda os valores intermediários para a tela "Detalhes do cálculo".
 data class TopsisResult(
     val normalizedMatrix: Array<DoubleArray>,
     val weightedMatrix: Array<DoubleArray>,
