@@ -13,7 +13,7 @@ class AhpEngineTest {
     // ---------- sliderToValue ----------
 
     @Test
-    fun sliderToValue_converteEscalaDeSaaty() {
+    fun sliderToValue_convertsPositionToSaatyScale() {
         assertEquals(1.0, AhpEngine.sliderToValue(0), delta)
         assertEquals(2.0, AhpEngine.sliderToValue(1), delta)
         assertEquals(9.0, AhpEngine.sliderToValue(8), delta)
@@ -22,116 +22,147 @@ class AhpEngineTest {
     }
 
     @Test(expected = IllegalArgumentException::class)
-    fun sliderToValue_foraDaEscala_lancaErro() {
+    fun sliderToValue_positionOutOfRange_throws() {
         AhpEngine.sliderToValue(9)
     }
 
     // ---------- buildMatrix ----------
 
     @Test
-    fun buildMatrix_montaMatrizReciproca() {
+    fun buildMatrix_buildsReciprocalMatrix() {
         // pares: (0,1)=+2 -> 3 ; (0,2)=0 -> 1 ; (1,2)=-1 -> 1/2
-        val m = AhpEngine.buildMatrix(listOf(2, 0, -1), 3)
+        val matrix = AhpEngine.buildMatrix(listOf(2, 0, -1), 3)
 
-        assertEquals(1.0, m[0][0], delta)
-        assertEquals(3.0, m[0][1], delta)
-        assertEquals(1.0 / 3.0, m[1][0], delta)
-        assertEquals(1.0, m[0][2], delta)
-        assertEquals(0.5, m[1][2], delta)
-        assertEquals(2.0, m[2][1], delta)
+        assertEquals(1.0, matrix[0][0], delta)
+        assertEquals(3.0, matrix[0][1], delta)
+        assertEquals(1.0 / 3.0, matrix[1][0], delta)
+        assertEquals(1.0, matrix[0][2], delta)
+        assertEquals(0.5, matrix[1][2], delta)
+        assertEquals(2.0, matrix[2][1], delta)
     }
 
     @Test(expected = IllegalArgumentException::class)
-    fun buildMatrix_quantidadeErradaDePosicoes_lancaErro() {
+    fun buildMatrix_wrongNumberOfPositions_throws() {
         AhpEngine.buildMatrix(listOf(0, 0), 3) // 3 critérios exigem 3 posições
     }
 
     // ---------- calculate ----------
 
     @Test
-    fun calculate_doisCriterios_pesos75e25() {
-        val m = AhpEngine.buildMatrix(listOf(2), 2) // critério 0 é 3x mais importante
+    fun calculate_twoCriteria_returnsWeights75And25WithZeroRc() {
+        val matrix = AhpEngine.buildMatrix(listOf(2), 2) // critério 0 é 3x mais importante
 
-        val r = AhpEngine.calculate(m)
+        val result = AhpEngine.calculate(matrix)
 
-        assertArrayEquals(doubleArrayOf(0.75, 0.25), r.weights, delta)
-        assertEquals(2.0, r.lambdaMax, delta)
-        assertEquals(0.0, r.ci, delta)
-        assertEquals(0.0, r.rc, delta) // n = 2 não tem RC
-        assertTrue(r.consistent)
+        assertArrayEquals(doubleArrayOf(0.75, 0.25), result.weights, delta)
+        assertEquals(2.0, result.lambdaMax, delta)
+        assertEquals(0.0, result.ci, delta)
+        assertEquals(0.0, result.rc, delta) // n = 2 tem IR = 0, então RC = 0
+        assertTrue(result.consistent)
     }
 
     @Test
-    fun calculate_matrizToda1_pesosIguais() {
-        val m = AhpEngine.buildMatrix(listOf(0, 0, 0), 3)
+    fun calculate_allOnesMatrix_returnsEqualWeights() {
+        val matrix = AhpEngine.buildMatrix(listOf(0, 0, 0), 3)
 
-        val r = AhpEngine.calculate(m)
+        val result = AhpEngine.calculate(matrix)
 
-        assertArrayEquals(doubleArrayOf(1.0 / 3, 1.0 / 3, 1.0 / 3), r.weights, delta)
-        assertEquals(3.0, r.lambdaMax, delta)
-        assertEquals(0.0, r.rc, delta)
-        assertTrue(r.consistent)
+        assertArrayEquals(doubleArrayOf(1.0 / 3, 1.0 / 3, 1.0 / 3), result.weights, delta)
+        assertEquals(3.0, result.lambdaMax, delta)
+        assertEquals(0.0, result.rc, delta)
+        assertTrue(result.consistent)
     }
 
     @Test
-    fun calculate_matrizConsistente_recuperaOsPesos() {
+    fun calculate_consistentMatrix_recoversOriginalWeights() {
         // montada a partir dos pesos 0,6 / 0,3 / 0,1  (a_ij = w_i / w_j)
-        val m = arrayOf(
+        val matrix = arrayOf(
             doubleArrayOf(1.0, 2.0, 6.0),
             doubleArrayOf(1.0 / 2.0, 1.0, 3.0),
             doubleArrayOf(1.0 / 6.0, 1.0 / 3.0, 1.0)
         )
 
-        val r = AhpEngine.calculate(m)
+        val result = AhpEngine.calculate(matrix)
 
-        assertArrayEquals(doubleArrayOf(0.6, 0.3, 0.1), r.weights, delta)
-        assertEquals(3.0, r.lambdaMax, delta)
-        assertEquals(0.0, r.ci, delta)
-        assertEquals(0.58, r.ri, delta)
-        assertTrue(r.consistent)
+        assertArrayEquals(doubleArrayOf(0.6, 0.3, 0.1), result.weights, delta)
+        assertEquals(3.0, result.lambdaMax, delta)
+        assertEquals(0.0, result.ci, delta)
+        assertEquals(0.58, result.ri, delta)
+        assertTrue(result.consistent)
     }
 
     @Test
-    fun calculate_pesosSomamUm() {
-        val m = AhpEngine.buildMatrix(listOf(3, -2, 5, 1, 0, -4), 4)
+    fun calculate_anyMatrix_weightsSumToOne() {
+        val matrix = AhpEngine.buildMatrix(listOf(3, -2, 5, 1, 0, -4), 4)
 
-        val r = AhpEngine.calculate(m)
+        val result = AhpEngine.calculate(matrix)
 
-        assertEquals(1.0, r.weights.sum(), delta)
+        assertEquals(1.0, result.weights.sum(), delta)
     }
 
     @Test
-    fun calculate_matrizInconsistente_rcMaiorQue010() {
+    fun calculate_inconsistentMatrix_rcAboveLimit() {
         // A > B por 9, B > C por 9 e C > A por 9: contradição total
-        val m = arrayOf(
+        val matrix = arrayOf(
             doubleArrayOf(1.0, 9.0, 1.0 / 9.0),
             doubleArrayOf(1.0 / 9.0, 1.0, 9.0),
             doubleArrayOf(9.0, 1.0 / 9.0, 1.0)
         )
 
-        val r = AhpEngine.calculate(m)
+        val result = AhpEngine.calculate(matrix)
 
-        assertEquals(10.1111, r.lambdaMax, delta)
-        assertEquals(3.5556, r.ci, delta)
-        assertTrue(r.rc > 0.10)
-        assertFalse(r.consistent)
+        assertEquals(10.1111, result.lambdaMax, delta)
+        assertEquals(3.5556, result.ci, delta)
+        assertTrue(result.rc > 0.10)
+        assertFalse(result.consistent)
     }
 
     @Test(expected = IllegalArgumentException::class)
-    fun calculate_matrizNaoReciproca_lancaErro() {
-        val m = arrayOf(
+    fun calculate_nonReciprocalMatrix_throws() {
+        val matrix = arrayOf(
             doubleArrayOf(1.0, 2.0),
             doubleArrayOf(2.0, 1.0) // deveria ser 1/2
         )
-        AhpEngine.calculate(m)
+
+        AhpEngine.calculate(matrix)
     }
 
     @Test(expected = IllegalArgumentException::class)
-    fun calculate_matrizNaoQuadrada_lancaErro() {
-        val m = arrayOf(
+    fun calculate_nonSquareMatrix_throws() {
+        val matrix = arrayOf(
             doubleArrayOf(1.0, 2.0, 3.0),
             doubleArrayOf(0.5, 1.0, 3.0)
         )
-        AhpEngine.calculate(m)
+
+        AhpEngine.calculate(matrix)
+    }
+
+    // ---------- gabarito do professor (seção 10 do CLAUDE.md) ----------
+
+    @Test
+    fun calculate_professorReferenceCase_matchesExpectedValues() {
+        // 8 critérios: Preço, Desempenho, RAM, Armazenamento, Bateria, Tela, Peso, Suporte
+        val matrix = arrayOf(
+            doubleArrayOf(1.0, 1.0 / 3, 1.0 / 2, 1.0, 2.0, 2.0, 3.0, 4.0),
+            doubleArrayOf(3.0, 1.0, 2.0, 3.0, 4.0, 3.0, 5.0, 5.0),
+            doubleArrayOf(2.0, 1.0 / 2, 1.0, 2.0, 3.0, 2.0, 4.0, 4.0),
+            doubleArrayOf(1.0, 1.0 / 3, 1.0 / 2, 1.0, 2.0, 1.0, 3.0, 3.0),
+            doubleArrayOf(1.0 / 2, 1.0 / 4, 1.0 / 3, 1.0 / 2, 1.0, 1.0 / 2, 2.0, 2.0),
+            doubleArrayOf(1.0 / 2, 1.0 / 3, 1.0 / 2, 1.0, 2.0, 1.0, 3.0, 3.0),
+            doubleArrayOf(1.0 / 3, 1.0 / 5, 1.0 / 4, 1.0 / 3, 1.0 / 2, 1.0 / 3, 1.0, 1.0),
+            doubleArrayOf(1.0 / 4, 1.0 / 5, 1.0 / 4, 1.0 / 3, 1.0 / 2, 1.0 / 3, 1.0, 1.0)
+        )
+        val expectedWeights = doubleArrayOf(
+            0.1317, 0.2974, 0.1960, 0.1165, 0.0683, 0.1068, 0.0424, 0.0409
+        )
+
+        val result = AhpEngine.calculate(matrix)
+
+        assertArrayEquals(expectedWeights, result.weights, delta)
+        assertEquals(8.1467, result.lambdaMax, delta)
+        assertEquals(0.0210, result.ci, delta)
+        assertEquals(1.41, result.ri, delta)
+        assertEquals(0.0149, result.rc, delta)
+        assertTrue(result.consistent)
     }
 }
