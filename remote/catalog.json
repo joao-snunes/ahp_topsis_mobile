@@ -1,0 +1,94 @@
+{
+  "categories": [
+    {
+      "id": "notebooks",
+      "name": "Notebooks",
+      "description": "Notebooks para desenvolvimento de software",
+      "iconUrl": "https://image.zst.com.br/E7103E84E02A7A028D46FEE918600879_810_590.jpg",
+      "criteria": [
+        {"id": "desempenho", "name": "Desempenho", "type": "BENEFIT", "unit": "pontos (Geekbench 7 multi-core)", "editable": false},
+        {"id": "preco", "name": "Preço", "type": "COST", "unit": "R$", "editable": false},
+        {"id": "bateria", "name": "Bateria", "type": "BENEFIT", "unit": "horas", "editable": false},
+        {"id": "peso", "name": "Peso (kg)", "type": "COST", "unit": "kg", "editable": false},
+        {"id": "qualidade", "name": "Qualidade de construção", "type": "BENEFIT", "unit": "nota 1-10", "editable": true}
+      ],
+      "products": [
+        {
+          "id": "nb1", "name": "MacBook Air 13\" M4", "brand": "Apple", "model": "M4, 16 GB, SSD 256 GB",
+          "imageUrl": "https://image.zst.com.br/E7103E84E02A7A028D46FEE918600879_810_590.jpg",
+          "source": "https://www.buscape.com.br/notebook/macbook-apple-macbook-air-apple-m4-13-16gb-ssd-256-gb-mac-os",
+          "values": {"desempenho": 15035, "preco": 12999.00, "bateria": 18, "peso": 1.24, "qualidade": 9}
+        },
+        {
+          "id": "nb2", "name": "ThinkPad E14 Gen 7", "brand": "Lenovo", "model": "Core Ultra 5 226V, 16 GB, SSD 512 GB (21U30026BO)",
+          "imageUrl": "https://fastshopbr.vtexassets.com/arquivos/ids/5550364/17878537580792.jpg",
+          "source": "https://site.fastshop.com.br/notebook-lenovo-thinkpad-e14-g7-intel-core-ultra-5-226v-16gb-512gb-ssd-windows-11-pro---21u30026bo-186548/p",
+          "values": {"desempenho": 8703, "preco": 8675.04, "bateria": 14.5, "peso": 1.32, "qualidade": 8}
+        },
+        {
+          "id": "nb3", "name": "IdeaPad Slim 3", "brand": "Lenovo", "model": "Ryzen 7 8840HS, 8 GB, SSD 512 GB (83TY000SBO)",
+          "imageUrl": "https://image.zst.com.br/40DFC3FDB7CE2F7677AA42A96B3560BB_810_590.jpg",
+          "source": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15AHP10/IdeaPad_Slim_3_15AHP10_Spec.html",
+          "values": {"desempenho": 9451, "preco": 4249.00, "bateria": 11.5, "peso": 1.59, "qualidade": 6}
+        },
+        {
+          "id": "nb4", "name": "VAIO FE16", "brand": "VAIO", "model": "Ryzen 7 5825U, 16 GB, SSD 512 GB (VJFE69F11X-B0111H)",
+          "imageUrl": "https://image.zst.com.br/85E079E6CDEFF4F5A249BFE02AD42052_810_590.jpg",
+          "source": "https://www.buscape.com.br/notebook/notebook-vaio-vjfe69f11x-b0111h-amd-ryzen-7-5825u-16-16gb-ssd-512-gb",
+          "values": {"desempenho": 7255, "preco": 5579.00, "bateria": 10, "peso": 1.85, "qualidade": 6}
+        },
+        {
+          "id": "nb5", "name": "Vivobook Go 15", "brand": "ASUS", "model": "Ryzen 5 7520U, 8 GB, SSD 256 GB (E1504FA-NJ825W)",
+          "imageUrl": "https://image.zst.com.br/62401CD47E5C660F254BEEA7175AE957_810_590.jpg",
+          "source": "https://www.asus.com/ca-en/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/techspec/",
+          "values": {"desempenho": 3773, "preco": 3449.00, "bateria": 6, "peso": 1.63, "qualidade": 5}
+        }
+      ]
+    },
+    {
+      "id": "smartphones",
+      "name": "Smartphones",
+      "description": "Smartphones para o dia a dia",
+      "iconUrl": "https://image.zst.com.br/62BC8249C6C755401B80BF18141A39C7_810_590.jpg",
+      "criteria": [
+        {"id": "desempenho", "name": "Desempenho", "type": "BENEFIT", "unit": "pontos (Geekbench 7 multi-core)", "editable": false},
+        {"id": "preco", "name": "Preço", "type": "COST", "unit": "R$", "editable": false},
+        {"id": "cameras", "name": "Câmeras", "type": "BENEFIT", "unit": "nota 1-10", "editable": true},
+        {"id": "bateria", "name": "Bateria", "type": "BENEFIT", "unit": "mAh", "editable": false},
+        {"id": "armazenamento", "name": "Armazenamento", "type": "BENEFIT", "unit": "GB", "editable": false}
+      ],
+      "products": [
+        {
+          "id": "sp1", "name": "Galaxy S25", "brand": "Samsung", "model": "Snapdragon 8 Elite, 12 GB, 256 GB",
+          "imageUrl": "https://image.zst.com.br/62BC8249C6C755401B80BF18141A39C7_810_590.jpg",
+          "source": "https://www.buscape.com.br/celular/celular-samsung-galaxy-s25-5g-256gb-12-gb",
+          "values": {"desempenho": 8589, "preco": 3499.00, "cameras": 8, "bateria": 4000, "armazenamento": 256}
+        },
+        {
+          "id": "sp2", "name": "iPhone 16", "brand": "Apple", "model": "A18, 128 GB",
+          "imageUrl": "https://image.zst.com.br/F18C795A310B453BCC5FB0565854FEA9_810_590.jpg",
+          "source": "https://www.buscape.com.br/celular/smartphone-apple-iphone-16-128gb-camera-dupla",
+          "values": {"desempenho": 7615, "preco": 4776.67, "cameras": 9, "bateria": 3561, "armazenamento": 128}
+        },
+        {
+          "id": "sp3", "name": "Galaxy A56 5G", "brand": "Samsung", "model": "Exynos 1580, 8 GB, 256 GB",
+          "imageUrl": "https://image.zst.com.br/974110EB640C6970592E8EC4CAC2EAB8_810_590.jpg",
+          "source": "https://www.buscape.com.br/celular/celular-samsung-galaxy-a56-5g-256gb-8-gb",
+          "values": {"desempenho": 3695, "preco": 2935.44, "cameras": 7, "bateria": 5000, "armazenamento": 256}
+        },
+        {
+          "id": "sp4", "name": "POCO X7 Pro", "brand": "Xiaomi", "model": "Dimensity 8400 Ultra, 8 GB, 256 GB",
+          "imageUrl": "https://image.zst.com.br/9F195FBAA35B3157FA9D2B402BA3F99E_810_590.jpg",
+          "source": "https://www.mi.com/br/product/poco-x7-pro/specs",
+          "values": {"desempenho": 3336, "preco": 2815.12, "cameras": 6, "bateria": 6000, "armazenamento": 256}
+        },
+        {
+          "id": "sp5", "name": "Galaxy A17 5G", "brand": "Samsung", "model": "Exynos 1330, 4 GB, 128 GB",
+          "imageUrl": "https://image.zst.com.br/440E962D4D843DBB4A64ADFFEFC5BBFD_810_590.jpg",
+          "source": "https://www.samsung.com/br/smartphones/galaxy-a/galaxy-a17-5g-black-128gb-sm-a176bzkozto",
+          "values": {"desempenho": 1824, "preco": 949.00, "cameras": 5, "bateria": 5000, "armazenamento": 128}
+        }
+      ]
+    }
+  ]
+}
