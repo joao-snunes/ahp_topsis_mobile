@@ -157,7 +157,7 @@ está fora da stack.
 | --- | --- | --- |
 | João | T0 Setup + modelos ✅, T1 JSON remoto ✅ | T2 Camada de dados, depois integração e revisão de PRs |
 | Pessoa 2 | T7 Telas Splash → Detalhe (o layout pode ser adiantado com dados de exemplo antes do T5) | Apoio no T8 |
-| Pessoa 3 | T3 AhpEngine | T8 Telas (Pesos AHP) |
+| Iram | T3 AhpEngine | T8 Telas (Pesos AHP) |
 | Pessoa 4 | T4 TopsisEngine | T9 Telas Ranking e Detalhes |
 | Pessoa 5 | T5 ViewModel + navegação | T8 Telas (Avaliação e Resumo) |
 | Pessoa 6 | T6 Tema, textos e formatação | T10 Testes funcionais e roteiro da demonstração |
