@@ -265,7 +265,7 @@ classDiagram
     }
 
     class TopsisEngine {
-        +calculate(matrix, weights, types) TopsisResult
+        +calculate(products, matrix, weights, types) TopsisResult
     }
 
     DecisionViewModel --> LoadState
@@ -392,7 +392,7 @@ sequenceDiagram
         UI->>VM: setScore(produto, critério, nota)
         U->>UI: Avançar e depois Processar
         UI->>VM: process()
-        VM->>TOP: calculate(matriz de decisão, pesos, tipos)
+        VM->>TOP: calculate(produtos, matriz de decisão, pesos, tipos)
         TOP-->>VM: TopsisResult (intermediários + ranking)
         VM-->>UI: estado com resultado
         UI->>U: mostra Ranking com vencedor em destaque
@@ -408,7 +408,7 @@ sequenceDiagram
 | `AhpEngine.sliderToValue(k)` | posição inteira de −8 a +8 | `1` se k = 0; `k+1` se k > 0; `1/(|k|+1)` se k < 0 |
 | `AhpEngine.buildMatrix(posições, n)` | posições dos n(n−1)/2 sliders | matriz n×n recíproca com diagonal 1 (RN01) |
 | `AhpEngine.calculate(matriz)` | matriz pareada | `AhpResult`: pesos (média geométrica normalizada, somam 1), λmax, IC, IR, RC, `consistent` |
-| `TopsisEngine.calculate(matriz, pesos, tipos)` | matriz de decisão m×n, pesos, `BENEFIT`/`COST` por coluna | `TopsisResult`: normalizada, ponderada, A+, A−, d+, d−, CC, posição |
+| `TopsisEngine.calculate(produtos, matriz, pesos, tipos)` | lista de produtos (mesma ordem das linhas), matriz de decisão m×n, pesos, `BENEFIT`/`COST` por coluna | `TopsisResult`: normalizada, ponderada, A+, A−, d+, d−, CC, posição |
 
 **Casos de borda tratados no TOPSIS (RN07):** coluna com norma zero gera `r = 0`; se d+ + d− = 0 (produtos idênticos), CC = 0 para todos e o app mostra empate; CC igual com 4 casas decimais gera empate com a mesma posição (ex.: 1º, 2º, 2º, 4º).
 
