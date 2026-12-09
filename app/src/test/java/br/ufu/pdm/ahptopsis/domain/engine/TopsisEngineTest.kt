@@ -27,7 +27,17 @@ class TopsisEngineTest {
     fun calculate_professorReferenceCase_matchesExpectedValues() {
         // critérios na mesma ordem do AhpEngineTest: Preço, Desempenho, RAM, Armazenamento,
         // Bateria, Tela, Peso, Suporte
-        val weights = doubleArrayOf(0.1317, 0.2974, 0.1960, 0.1165, 0.0683, 0.1068, 0.0424, 0.0409)
+        val matrizPareada = arrayOf(
+            doubleArrayOf(1.0, 1.0 / 3, 1.0 / 2, 1.0, 2.0, 2.0, 3.0, 4.0),
+            doubleArrayOf(3.0, 1.0, 2.0, 3.0, 4.0, 3.0, 5.0, 5.0),
+            doubleArrayOf(2.0, 1.0 / 2, 1.0, 2.0, 3.0, 2.0, 4.0, 4.0),
+            doubleArrayOf(1.0, 1.0 / 3, 1.0 / 2, 1.0, 2.0, 1.0, 3.0, 3.0),
+            doubleArrayOf(1.0 / 2, 1.0 / 4, 1.0 / 3, 1.0 / 2, 1.0, 1.0 / 2, 2.0, 2.0),
+            doubleArrayOf(1.0 / 2, 1.0 / 3, 1.0 / 2, 1.0, 2.0, 1.0, 3.0, 3.0),
+            doubleArrayOf(1.0 / 3, 1.0 / 5, 1.0 / 4, 1.0 / 3, 1.0 / 2, 1.0 / 3, 1.0, 1.0),
+            doubleArrayOf(1.0 / 4, 1.0 / 5, 1.0 / 4, 1.0 / 3, 1.0 / 2, 1.0 / 3, 1.0, 1.0)
+        )
+        val weights = AhpEngine.calculate(matrizPareada).weights
         val types = arrayOf(
             CriterionType.COST, CriterionType.BENEFIT, CriterionType.BENEFIT, CriterionType.BENEFIT,
             CriterionType.BENEFIT, CriterionType.BENEFIT, CriterionType.COST, CriterionType.BENEFIT
@@ -45,16 +55,25 @@ class TopsisEngineTest {
 
         val byId = result.ranking.associateBy { it.product.id }
 
-        // tolerância maior: o gabarito já vem com os pesos arredondados a 4 casas
-        val tolerance = 0.001
-        assertEquals(0.0266, byId.getValue("A").distanceToIdeal, tolerance)
-        assertEquals(0.0607, byId.getValue("A").distanceToAntiIdeal, tolerance)
-        assertEquals(0.4068, byId.getValue("A").closenessCoefficient, tolerance)
+        assertEquals(0.0884, byId.getValue("A").distanceToIdeal, delta)
+        assertEquals(0.0607, byId.getValue("A").distanceToAntiIdeal, delta)
+        assertEquals(0.4068, byId.getValue("A").closenessCoefficient, delta)
 
-        assertEquals(0.1570, byId.getValue("B").closenessCoefficient, tolerance)
-        assertEquals(0.8419, byId.getValue("C").closenessCoefficient, tolerance)
-        assertEquals(0.3423, byId.getValue("D").closenessCoefficient, tolerance)
-        assertEquals(0.4365, byId.getValue("E").closenessCoefficient, tolerance)
+        assertEquals(0.1419, byId.getValue("B").distanceToIdeal, delta)
+        assertEquals(0.0264, byId.getValue("B").distanceToAntiIdeal, delta)
+        assertEquals(0.1570, byId.getValue("B").closenessCoefficient, delta)
+
+        assertEquals(0.0266, byId.getValue("C").distanceToIdeal, delta)
+        assertEquals(0.1418, byId.getValue("C").distanceToAntiIdeal, delta)
+        assertEquals(0.8419, byId.getValue("C").closenessCoefficient, delta)
+
+        assertEquals(0.0972, byId.getValue("D").distanceToIdeal, delta)
+        assertEquals(0.0506, byId.getValue("D").distanceToAntiIdeal, delta)
+        assertEquals(0.3423, byId.getValue("D").closenessCoefficient, delta)
+
+        assertEquals(0.0878, byId.getValue("E").distanceToIdeal, delta)
+        assertEquals(0.0680, byId.getValue("E").distanceToAntiIdeal, delta)
+        assertEquals(0.4365, byId.getValue("E").closenessCoefficient, delta)
 
         assertEquals("C", result.ranking[0].product.id)
         assertEquals(1, result.ranking[0].rankPosition)
