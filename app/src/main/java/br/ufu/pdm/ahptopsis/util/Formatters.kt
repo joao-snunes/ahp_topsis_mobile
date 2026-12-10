@@ -20,4 +20,12 @@ object Formatters {
         format.maximumFractionDigits = decimals
         return format.format(value)
     }
+
+    /** Formata uma fração (0 a 1, como os pesos do AHP) como percentual, ex.: "42,3%". */
+    fun percent(fraction: Double, decimals: Int = 1): String {
+        val format = NumberFormat.getPercentInstance(ptBR)
+        format.minimumFractionDigits = decimals
+        format.maximumFractionDigits = decimals
+        return format.format(fraction)
+    }
 }
