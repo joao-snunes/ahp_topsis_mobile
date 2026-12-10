@@ -269,7 +269,8 @@ private fun SaatyTrack(position: Int, onPositionChange: (Int) -> Unit, modifier:
             .height(28.dp)
     ) {
         val trackWidth = maxWidth
-        val fraction = ((position + 8) / 16f).coerceIn(0f, 1f)
+        // Posição +8 (critério A, à esquerda) fica na ponta esquerda; -8 (critério B) na direita.
+        val fraction = ((8 - position) / 16f).coerceIn(0f, 1f)
         val leftFraction = minOf(0.5f, fraction)
         val rightFraction = maxOf(0.5f, fraction)
 
@@ -329,7 +330,8 @@ private fun SaatyTrack(position: Int, onPositionChange: (Int) -> Unit, modifier:
 private fun positionForX(x: Float, widthPx: Int): Int {
     if (widthPx <= 0) return 0
     val fraction = (x / widthPx).coerceIn(0f, 1f)
-    return (fraction * 16 - 8).roundToInt().coerceIn(-8, 8)
+    // Inverso de SaatyTrack: ponta esquerda = +8 (critério A), ponta direita = -8 (critério B).
+    return (8 - fraction * 16).roundToInt().coerceIn(-8, 8)
 }
 
 @Composable
