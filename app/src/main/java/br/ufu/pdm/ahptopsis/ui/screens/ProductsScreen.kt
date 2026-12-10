@@ -1,5 +1,6 @@
 package br.ufu.pdm.ahptopsis.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +13,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -38,6 +40,8 @@ fun ProductsScreen(
     val category = viewModel.selectedCategory
     val selectedIds by viewModel.selectedProductIds.collectAsStateWithLifecycle()
     val products = category?.products.orEmpty()
+    val context = LocalContext.current
+    val minWarning = stringResource(R.string.label_products_min_warning)
 
     Scaffold(
         topBar = {
@@ -78,15 +82,24 @@ fun ProductsScreen(
                     onClick = { onProductSelected(product.id) },
                     selectable = true,
                     selected = product.id in selectedIds,
-                    onSelectedChange = { viewModel.toggleProductSelection(product.id) }
+                    onSelectedChange = {
+                        // Aviso visível mesmo com a lista rolada: o mínimo de 2 não deixa desmarcar.
+                        if (product.id in selectedIds && selectedIds.size <= MIN_PRODUCTS) {
+                            Toast.makeText(context, minWarning, Toast.LENGTH_SHORT).show()
+                        } else {
+                            viewModel.toggleProductSelection(product.id)
+                        }
+                    }
                 )
             }
             PrimaryButton(
                 text = stringResource(R.string.action_start_evaluation),
                 onClick = onStartEvaluation,
-                enabled = selectedIds.size >= 2
+                enabled = selectedIds.size >= MIN_PRODUCTS
             )
             SecondaryButton(stringResource(R.string.action_back), onClick = onBack)
         }
     }
 }
+
+private const val MIN_PRODUCTS = 2 // RN06

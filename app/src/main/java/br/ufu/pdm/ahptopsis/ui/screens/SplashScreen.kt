@@ -41,6 +41,9 @@ import br.ufu.pdm.ahptopsis.ui.theme.SurfaceWhite
 import br.ufu.pdm.ahptopsis.viewmodel.DecisionViewModel
 import br.ufu.pdm.ahptopsis.viewmodel.LoadErrorType
 import br.ufu.pdm.ahptopsis.viewmodel.LoadState
+import kotlinx.coroutines.delay
+
+private const val MIN_SPLASH_MS = 2000L
 
 /** RF01: nome e logo do app, com animação de entrada. RF02: carrega o catálogo remoto (no
  * ViewModel) e segue para Categorias assim que o carregamento termina. RF03: erro de conexão
@@ -55,12 +58,18 @@ fun SplashScreen(viewModel: DecisionViewModel, onLoaded: () -> Unit) {
         label = "splash-logo"
     )
 
+    val shownAt = remember { System.currentTimeMillis() }
+
     LaunchedEffect(Unit) {
         animationStarted = 1f
     }
 
     LaunchedEffect(state) {
-        if (state is LoadState.Success) onLoaded()
+        if (state is LoadState.Success) {
+            // A splash fica pelo menos ~2 s na tela, mesmo com a internet rápida.
+            delay(MIN_SPLASH_MS - (System.currentTimeMillis() - shownAt))
+            onLoaded()
+        }
     }
 
     Scaffold(containerColor = PrimaryNavy) { padding ->
@@ -73,7 +82,8 @@ fun SplashScreen(viewModel: DecisionViewModel, onLoaded: () -> Unit) {
             verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center
         ) {
             when (val current = state) {
-                is LoadState.Loading -> {
+                // Com os dados já carregados, continua mostrando logo e nome até o tempo mínimo.
+                is LoadState.Loading, is LoadState.Success -> {
                     AppLogo(
                         size = 104.dp,
                         modifier = Modifier
@@ -159,7 +169,6 @@ fun SplashScreen(viewModel: DecisionViewModel, onLoaded: () -> Unit) {
                         }
                     }
                 }
-                is LoadState.Success -> Unit // LaunchedEffect já navega
             }
         }
     }

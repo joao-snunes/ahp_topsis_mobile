@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -146,16 +148,27 @@ private fun DecisionMatrixCard(category: Category, products: List<Product>, adju
     Surface(shape = MaterialTheme.shapes.large, color = SurfaceWhite, border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.label_decision_matrix_section), style = MaterialTheme.typography.titleMedium)
-            Column(modifier = Modifier.horizontalScroll(rememberScrollState())) {
-                Row {
+            Text(
+                stringResource(R.string.label_scroll_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            // A coluna do produto fica fixa; só as colunas dos critérios rolam para o lado.
+            Row {
+                Column {
                     TableCell(stringResource(R.string.label_table_product), width = 112.dp, header = true)
+                    products.forEach { product ->
+                        TableCell(product.name, width = 112.dp, emphasize = true)
+                    }
+                }
+                Column(modifier = Modifier.horizontalScroll(rememberScrollState())) {
+                Row {
                     category.criteria.forEach { criterion ->
                         TableCell(criterion.name, width = 88.dp, header = true)
                     }
                 }
                 products.forEach { product ->
                     Row {
-                        TableCell(product.name, width = 112.dp, emphasize = true)
                         category.criteria.forEach { criterion ->
                             val value = adjustedScores["${product.id}|${criterion.id}"]?.toDouble()
                                 ?: product.values[criterion.id]
@@ -165,6 +178,7 @@ private fun DecisionMatrixCard(category: Category, products: List<Product>, adju
                             )
                         }
                     }
+                }
                 }
             }
             Text(
@@ -178,12 +192,16 @@ private fun DecisionMatrixCard(category: Category, products: List<Product>, adju
 
 @Composable
 private fun TableCell(text: String, width: androidx.compose.ui.unit.Dp, header: Boolean = false, emphasize: Boolean = false) {
+    // Altura fixa para as linhas da coluna fixa e das colunas que rolam ficarem alinhadas.
     Surface(color = if (header) SurfaceGray else SurfaceWhite) {
         Text(
             text = text,
             style = if (emphasize) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodySmall,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .width(width)
+                .height(56.dp)
                 .padding(6.dp)
         )
     }

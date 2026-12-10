@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">AHP TOPSIS</string>
+    <string name="app_name">Compare</string>
 
     <!-- título do app na Splash -->
     <string name="app_title">Compare</string>
@@ -182,4 +182,9 @@
     <string name="label_suggestion_body">A comparação %1$d é a que mais contradiz as outras. Sugestão: %2$s (RC passa a %3$s).</string>
     <string name="label_suggestion_here">Esta comparação é a que mais contradiz as outras.</string>
     <string name="action_apply_suggestion">Aplicar sugestão</string>
+
+    <!-- Ajustes de usabilidade (RF16, RF20, Resumo) -->
+    <string name="label_row_distances">d+ = %1$s · d- = %2$s</string>
+    <string name="label_scroll_hint">Deslize a tabela para o lado para ver todos os critérios →</string>
+    <string name="label_products_min_warning">A comparação precisa de pelo menos 2 produtos.</string>
 </resources>

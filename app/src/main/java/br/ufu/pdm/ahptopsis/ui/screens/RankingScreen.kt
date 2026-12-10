@@ -216,6 +216,16 @@ private fun RankingRow(decision: DecisionResult, maxCc: Double) {
                         .background(if (isWinner) PrimaryBlue else PrimaryNavy, MaterialTheme.shapes.extraSmall)
                 )
             }
+            // RF16: d+ e d- de todos os produtos, não só do vencedor.
+            Text(
+                stringResource(
+                    R.string.label_row_distances,
+                    Formatters.decimal(decision.distanceToIdeal, 4),
+                    Formatters.decimal(decision.distanceToAntiIdeal, 4)
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
