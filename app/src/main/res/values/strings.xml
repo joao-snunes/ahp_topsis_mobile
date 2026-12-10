@@ -2,7 +2,7 @@
     <string name="app_name">AHP TOPSIS</string>
 
     <!-- título do app na Splash -->
-    <string name="app_title">AHP-TOPSIS</string>
+    <string name="app_title">Compare</string>
 
     <!-- ações reaproveitadas entre telas (RNF11) -->
     <string name="action_try_again">Tentar novamente</string>
@@ -22,16 +22,27 @@
     <string name="screen_title_categories">Categorias</string>
     <string name="screen_title_products">Produtos</string>
     <string name="screen_title_product_detail">Detalhe do produto</string>
-    <string name="screen_title_ahp">Pesos AHP</string>
+    <string name="screen_title_ahp">Pesos dos critérios</string>
     <string name="screen_title_evaluation">Avaliação</string>
     <string name="screen_title_summary">Resumo da avaliação</string>
     <string name="screen_title_ranking">Ranking</string>
     <string name="screen_title_details">Detalhes do cálculo</string>
 
-    <!-- avisos de esqueleto (telas finais entram nas próximas tasks) -->
-    <string name="placeholder_ahp_sliders">Sliders de comparação par a par entram na T8.</string>
-    <string name="placeholder_evaluation">Características e notas por produto entram na T8.</string>
-    <string name="placeholder_summary">Pesos e matriz de decisão entram na T8.</string>
+    <!-- Pesos AHP (RF07-RF10) -->
+    <string name="label_pairwise_comparisons_section">Comparações par a par</string>
+    <string name="label_weights_section">Pesos dos critérios</string>
+    <string name="label_pair_equal">%1$s e %2$s têm a mesma importância</string>
+    <string name="label_pair_first_more_important">%1$s é %3$d× mais importante que %2$s</string>
+    <string name="label_pair_second_more_important">%2$s é %3$d× mais importante que %1$s</string>
+    <string name="label_rc_alert">RC = %1$s, acima de 0,10. Revise as comparações antes de avançar.</string>
+    <string name="label_weight_row">%1$s: %2$s</string>
+
+    <!-- Avaliação (RF11-RF13) -->
+    <string name="label_subjective_note">Nota subjetiva (1 a 10)</string>
+    <string name="label_no_products_selected">Nenhum produto selecionado.</string>
+
+    <!-- Resumo (RF14) -->
+    <string name="label_decision_matrix_section">Matriz de decisão</string>
 
     <!-- rótulos com valores (RNF12: casas decimais legíveis, vírgula) -->
     <string name="label_rc">RC = %1$s</string>
@@ -41,6 +52,9 @@
     <string name="label_rank_product">%1$dº %2$s</string>
     <string name="label_ideal_solution">A+ = %1$s</string>
     <string name="label_anti_ideal_solution">A- = %1$s</string>
+    <string name="placeholder_ahp_sliders">Sliders de comparação par a par entram na T8.</string>
+    <string name="placeholder_evaluation">Características e notas por produto entram na T8.</string>
+    <string name="placeholder_summary">Pesos e matriz de decisão entram na T8.</string>
     <string name="label_product_photo_placeholder">Foto</string>
 
     <string name="label_product_not_found">Produto %1$s não encontrado.</string>
@@ -48,7 +62,118 @@
     <string name="label_process_for_ranking">Processe uma avaliação para ver o ranking.</string>
     <string name="label_process_for_details">Processe uma avaliação para ver os detalhes.</string>
 
-    <!-- indicação de benefício/custo por critério (RNF11), usada a partir da T8 -->
+    <!-- indicação de benefício/custo por critério (RNF11) -->
     <string name="criterion_type_benefit">Benefício</string>
     <string name="criterion_type_cost">Custo</string>
+
+    <!-- Detalhe do produto (RF06) -->
+    <string name="label_characteristics_section">Características técnicas</string>
+    <string name="label_criterion_value">%1$s %2$s</string>
+    <string name="label_no_categories">Nenhuma categoria disponível.</string>
+    <string name="label_info_general_title">Informações gerais</string>
+    <string name="label_brand_row">Marca</string>
+    <string name="label_model_row">Modelo</string>
+    <string name="label_specs_source_title">Fonte das especificações</string>
+    <string name="label_readonly_info">Informações somente para leitura.</string>
+    <string name="action_back_to_list">Voltar à listagem</string>
+
+    <!-- descrições de acessibilidade -->
+    <string name="cd_product_photo">Foto de %1$s</string>
+    <string name="cd_category_icon">Ícone de %1$s</string>
+
+    <!-- RF20: seleção de produtos para a comparação -->
+    <string name="label_products_selected_count">%1$d selecionados (mínimo 2)</string>
+
+    <!-- Ranking (RF16, RF23) -->
+    <string name="label_winner">Vencedor: %1$s</string>
+    <string name="label_tie_winners">Empate entre %1$s</string>
+    <string name="label_tie_indicator">(empate)</string>
+    <string name="label_distances">d+ = %1$s · d- = %2$s</string>
+
+    <!-- Detalhes do cálculo (RF17) -->
+    <string name="label_weighted_matrix_section">Matriz ponderada</string>
+    <string name="label_cc_chart_section">Comparativo dos CC</string>
+
+    <!-- Barra de etapas do fluxo (comum a Produtos, Pesos AHP, Avaliação, Resumo, Resultado) -->
+    <string name="step_label_products">Produtos</string>
+    <string name="step_label_ahp">Pesos AHP</string>
+    <string name="step_label_evaluation">Avaliação</string>
+    <string name="step_label_summary">Resumo</string>
+    <string name="step_label_result">Resultado</string>
+
+    <!-- Pesos AHP (RF07-RF10), redesenho conforme o Figma -->
+    <string name="label_ahp_intro_title">Qual critério é mais importante?</string>
+    <string name="label_ahp_intro_body">Mova o controle para o lado do critério que pesa mais na sua decisão. No centro, os dois têm a mesma importância.</string>
+    <string name="label_comparison_of">Comparação %1$d de %2$d</string>
+    <string name="label_weights_card_title">Peso de cada critério</string>
+    <string name="label_metric_lambda">λmax</string>
+    <string name="label_metric_ic">Índice IC</string>
+    <string name="label_metric_rc">Razão RC</string>
+    <string name="label_rc_alert_ok_title">Consistência aceitável</string>
+    <string name="label_rc_alert_ok_body">RC = %1$s (≤ 0,10). Você já pode avançar.</string>
+    <string name="label_rc_alert_bad_title">Consistência baixa</string>
+    <string name="label_rc_alert_bad_body">RC = %1$s, acima de 0,10. Revise as comparações antes de avançar.</string>
+    <string name="action_advance_to_evaluation">Avançar para a avaliação</string>
+
+    <!-- Avaliação (RF11-RF13), redesenho conforme o Figma -->
+    <string name="label_evaluation_intro_title">Confira os produtos</string>
+    <string name="label_evaluation_intro_body">As características fixas não podem ser alteradas. Você pode ajustar as notas dos critérios editáveis, de 1 a 10, nesta avaliação.</string>
+    <string name="label_legend_readonly">Somente leitura</string>
+    <string name="label_legend_editable">Editável</string>
+    <string name="label_editable_note">Editável · nota de 1 a 10</string>
+    <string name="label_reference_note">Referência: %1$d</string>
+    <string name="action_advance_to_summary">Avançar para o resumo</string>
+
+    <!-- Resumo (RF14), redesenho conforme o Figma -->
+    <string name="label_summary_intro_title">Revise antes de processar</string>
+    <string name="label_summary_intro_body">Confira os dados abaixo. Depois, o sistema calcula o ranking para você.</string>
+    <string name="label_category_row">Categoria</string>
+    <string name="label_participating_products">Produtos participantes</string>
+    <string name="label_participating_product_row">• %1$s — %2$s · %3$s</string>
+    <string name="label_decision_matrix_note">Notas dos critérios editáveis: ajustadas na etapa anterior.</string>
+    <string name="action_process_evaluation">Processar avaliação</string>
+
+    <!-- Ranking (RF16, RF23), redesenho conforme o Figma -->
+    <string name="label_winner_badge">MELHOR ESCOLHA</string>
+    <string name="label_winners_badge_tie">MELHOR ESCOLHA (EMPATE)</string>
+    <string name="label_place_n">%1$dº lugar</string>
+    <string name="label_position_badge">%1$dº</string>
+    <string name="label_winner_metrics_note">CC mostra o quão perto o produto está da melhor solução (quanto maior, melhor). d+ e d- são as distâncias até a melhor e a pior solução.</string>
+    <string name="label_ranking_full_title">Ranking completo</string>
+
+    <!-- Detalhes do cálculo (RF17), redesenho conforme o Figma -->
+    <string name="label_details_intro_title">Como o ranking foi calculado</string>
+    <string name="label_details_intro_body">Estes valores foram calculados pelo sistema. Eles ajudam a entender o resultado, mas você não precisa usá-los.</string>
+    <string name="label_normalized_matrix_title">1. Matriz normalizada</string>
+    <string name="label_normalized_matrix_subtitle">Deixa todos os critérios na mesma escala.</string>
+    <string name="label_weighted_matrix_title">2. Matriz normalizada e ponderada</string>
+    <string name="label_weighted_matrix_subtitle">Aplica o peso de cada critério.</string>
+    <string name="label_ideal_solutions_title">3. Soluções ideais (A+ e A-)</string>
+    <string name="label_ideal_solutions_subtitle">A+ é a melhor combinação possível; A- é a pior.</string>
+    <string name="label_distances_title">4. Distâncias d+ e d-</string>
+    <string name="label_distances_subtitle">Quanto cada produto está longe da melhor (d+) e da pior (d-) solução.</string>
+    <string name="label_cc_title">5. Coeficientes CC</string>
+    <string name="label_cc_subtitle">CC = d- ÷ (d+ + d-). Quanto maior, melhor.</string>
+    <string name="label_cc_chart_title">6. Gráfico comparativo dos CC</string>
+    <string name="label_cc_chart_subtitle">Barras maiores indicam produtos mais próximos da solução ideal.</string>
+    <string name="label_table_product">Produto</string>
+    <string name="label_table_solution">Solução</string>
+    <string name="label_table_position">Posição</string>
+    <string name="label_ideal_row">A+ (ideal)</string>
+    <string name="label_anti_ideal_row">A- (anti-ideal)</string>
+    <string name="action_back_to_ranking">Voltar ao ranking</string>
+
+    <!-- Splash (RF01-RF03), redesenho conforme o Figma -->
+    <string name="label_splash_subtitle">Compare produtos e descubra a melhor escolha</string>
+    <string name="label_splash_loading">Carregando categorias, critérios e produtos…</string>
+
+    <!-- Categorias (RF04), redesenho conforme o Figma -->
+    <string name="label_categories_intro_title">O que você quer comparar?</string>
+    <string name="label_categories_intro_body">Escolha uma categoria para começar a avaliação.</string>
+    <string name="action_view_products">Ver produtos</string>
+    <string name="label_categories_footer">Os dados são carregados da internet. Escolher outra categoria inicia uma nova avaliação.</string>
+
+    <!-- Produtos (RF05), redesenho conforme o Figma -->
+    <string name="label_products_count">%1$d produtos nesta categoria</string>
+    <string name="label_products_intro_body">Todos participam da comparação. Toque em um produto para ver os detalhes.</string>
 </resources>
