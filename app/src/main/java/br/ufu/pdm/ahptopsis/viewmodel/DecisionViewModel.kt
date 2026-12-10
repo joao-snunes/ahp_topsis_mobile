@@ -9,6 +9,7 @@ import br.ufu.pdm.ahptopsis.domain.engine.AhpEngine
 import br.ufu.pdm.ahptopsis.domain.engine.TopsisEngine
 import br.ufu.pdm.ahptopsis.domain.model.AhpResult
 import br.ufu.pdm.ahptopsis.domain.model.Category
+import br.ufu.pdm.ahptopsis.domain.model.Product
 import br.ufu.pdm.ahptopsis.domain.model.TopsisResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +30,15 @@ class DecisionViewModel : ViewModel() {
 
     var selectedCategory: Category? = null
         private set
+
+    // RF20: produtos escolhidos para entrar na comparação (mínimo 2). Começa com todos
+    // selecionados.
+    private val _selectedProductIds = MutableStateFlow<Set<String>>(emptySet())
+    val selectedProductIds: StateFlow<Set<String>> = _selectedProductIds.asStateFlow()
+
+    private companion object {
+        const val MIN_PRODUCTS_IN_COMPARISON = 2
+    }
 
     // Uma posição de -8 a +8 por par de critérios (n(n-1)/2 posições); todas começam em 0 (RF08).
     var sliderPositions: List<Int> = emptyList()
@@ -76,6 +86,19 @@ class DecisionViewModel : ViewModel() {
         resetEvaluation()
     }
 
+    /**
+     * RF20: alterna se um produto entra na comparação. Não deixa cair abaixo do mínimo de 2
+     * produtos selecionados (a UI deve impedir desmarcar o penúltimo).
+     */
+    fun toggleProductSelection(productId: String) {
+        val current = _selectedProductIds.value
+        _selectedProductIds.value = if (productId in current) {
+            if (current.size > MIN_PRODUCTS_IN_COMPARISON) current - productId else current
+        } else {
+            current + productId
+        }
+    }
+
     fun setSlider(pairIndex: Int, position: Int) {
         val category = selectedCategory ?: return
         val pairs = pairCount(category.criteria.size)
@@ -92,13 +115,14 @@ class DecisionViewModel : ViewModel() {
         _adjustedScores[scoreKey(productId, criterionId)] = score
     }
 
-    /** Roda o TOPSIS com os pesos calculados no AHP e a matriz de decisão atual. */
+    /** Roda o TOPSIS com os pesos calculados no AHP e só os produtos selecionados (RF20). */
     fun process() {
         val category = selectedCategory ?: return
         val ahp = ahpResult ?: return
+        val products = category.products.filter { it.id in _selectedProductIds.value }
         topsisResult = TopsisEngine.calculate(
-            products = category.products,
-            matrix = buildDecisionMatrix(category),
+            products = products,
+            matrix = buildDecisionMatrix(category, products),
             weights = ahp.weights,
             types = category.criteria.map { it.type }.toTypedArray()
         )
@@ -115,6 +139,7 @@ class DecisionViewModel : ViewModel() {
         ahpResult = null
         _adjustedScores.clear()
         topsisResult = null
+        _selectedProductIds.value = selectedCategory?.products.orEmpty().map { it.id }.toSet()
         recalculateAhp()
     }
 
@@ -125,9 +150,9 @@ class DecisionViewModel : ViewModel() {
         ahpResult = AhpEngine.calculate(AhpEngine.buildMatrix(sliderPositions, n))
     }
 
-    private fun buildDecisionMatrix(category: Category): Array<DoubleArray> =
-        Array(category.products.size) { i ->
-            val product = category.products[i]
+    private fun buildDecisionMatrix(category: Category, products: List<Product>): Array<DoubleArray> =
+        Array(products.size) { i ->
+            val product = products[i]
             DoubleArray(category.criteria.size) { j ->
                 val criterion = category.criteria[j]
                 _adjustedScores[scoreKey(product.id, criterion.id)]?.toDouble()
