@@ -41,16 +41,17 @@ class DecisionViewModel : ViewModel() {
     }
 
     // Uma posição de -8 a +8 por par de critérios (n(n-1)/2 posições); todas começam em 0 (RF08).
-    var sliderPositions: List<Int> = emptyList()
-        private set
+    private val _sliderPositions = MutableStateFlow<List<Int>>(emptyList())
+    val sliderPositions: StateFlow<List<Int>> = _sliderPositions.asStateFlow()
 
-    var ahpResult: AhpResult? = null
-        private set
+    // RF09/RF10: recalculado a cada mudança de slider.
+    private val _ahpResult = MutableStateFlow<AhpResult?>(null)
+    val ahpResult: StateFlow<AhpResult?> = _ahpResult.asStateFlow()
 
     // Chave "produtoId|criterioId" -> nota ajustada pelo usuário (RF12). Só os critérios
     // "editable" têm entrada aqui; os demais usam a nota/característica de referência do JSON.
-    private val _adjustedScores = mutableMapOf<String, Int>()
-    val adjustedScores: Map<String, Int> get() = _adjustedScores
+    private val _adjustedScores = MutableStateFlow<Map<String, Int>>(emptyMap())
+    val adjustedScores: StateFlow<Map<String, Int>> = _adjustedScores.asStateFlow()
 
     var topsisResult: TopsisResult? = null
         private set
@@ -99,26 +100,31 @@ class DecisionViewModel : ViewModel() {
         }
     }
 
+    /** RF08/RF09: posição de -8 a +8 do slider do par [pairIndex]; recalcula o AHP na hora. */
     fun setSlider(pairIndex: Int, position: Int) {
         val category = selectedCategory ?: return
         val pairs = pairCount(category.criteria.size)
-        val current = sliderPositions.ifEmpty { List(pairs) { 0 } }.toMutableList()
+        val current = _sliderPositions.value.ifEmpty { List(pairs) { 0 } }.toMutableList()
         if (pairIndex !in current.indices) return
         current[pairIndex] = position
-        sliderPositions = current
+        _sliderPositions.value = current
         recalculateAhp()
     }
 
     /** Ajusta a nota subjetiva (1 a 10) de um critério "editable" para um produto (RF12, RF13). */
     fun setScore(productId: String, criterionId: String, score: Int) {
         require(score in 1..10) { "A nota deve ser um número inteiro de 1 a 10 (RF13)." }
-        _adjustedScores[scoreKey(productId, criterionId)] = score
+        _adjustedScores.value = _adjustedScores.value + (scoreKey(productId, criterionId) to score)
     }
+
+    /** O valor atual do critério para o produto: nota ajustada (se houver) ou a de referência. */
+    fun valueFor(productId: String, criterionId: String, referenceValue: Double?): Double? =
+        _adjustedScores.value[scoreKey(productId, criterionId)]?.toDouble() ?: referenceValue
 
     /** Roda o TOPSIS com os pesos calculados no AHP e só os produtos selecionados (RF20). */
     fun process() {
         val category = selectedCategory ?: return
-        val ahp = ahpResult ?: return
+        val ahp = _ahpResult.value ?: return
         val products = category.products.filter { it.id in _selectedProductIds.value }
         topsisResult = TopsisEngine.calculate(
             products = products,
@@ -135,9 +141,9 @@ class DecisionViewModel : ViewModel() {
     }
 
     private fun resetEvaluation() {
-        sliderPositions = List(pairCount(selectedCategory?.criteria?.size ?: 0)) { 0 }
-        ahpResult = null
-        _adjustedScores.clear()
+        _sliderPositions.value = List(pairCount(selectedCategory?.criteria?.size ?: 0)) { 0 }
+        _ahpResult.value = null
+        _adjustedScores.value = emptyMap()
         topsisResult = null
         _selectedProductIds.value = selectedCategory?.products.orEmpty().map { it.id }.toSet()
         recalculateAhp()
@@ -146,8 +152,9 @@ class DecisionViewModel : ViewModel() {
     private fun recalculateAhp() {
         val category = selectedCategory ?: return
         val n = category.criteria.size
-        if (n < 2 || sliderPositions.size != pairCount(n)) return
-        ahpResult = AhpEngine.calculate(AhpEngine.buildMatrix(sliderPositions, n))
+        val positions = _sliderPositions.value
+        if (n < 2 || positions.size != pairCount(n)) return
+        _ahpResult.value = AhpEngine.calculate(AhpEngine.buildMatrix(positions, n))
     }
 
     private fun buildDecisionMatrix(category: Category, products: List<Product>): Array<DoubleArray> =
@@ -155,7 +162,7 @@ class DecisionViewModel : ViewModel() {
             val product = products[i]
             DoubleArray(category.criteria.size) { j ->
                 val criterion = category.criteria[j]
-                _adjustedScores[scoreKey(product.id, criterion.id)]?.toDouble()
+                _adjustedScores.value[scoreKey(product.id, criterion.id)]?.toDouble()
                     ?: product.values[criterion.id]
                     ?: error("Produto ${product.id} sem valor para o critério ${criterion.id}")
             }
