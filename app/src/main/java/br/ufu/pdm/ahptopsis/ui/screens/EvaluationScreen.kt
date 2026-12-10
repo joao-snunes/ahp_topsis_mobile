@@ -175,7 +175,7 @@ private fun ReadOnlyCriterionRow(criterion: Criterion, value: Double?) {
         Surface(color = SurfaceGray, shape = MaterialTheme.shapes.small) {
             Text(
                 text = if (value != null) {
-                    stringResource(R.string.label_criterion_value, Formatters.decimal(value, 2), criterion.unit)
+                    Formatters.withUnit(value, criterion.unit)
                 } else {
                     "—"
                 },

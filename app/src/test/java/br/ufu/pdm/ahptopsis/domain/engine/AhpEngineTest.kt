@@ -3,6 +3,7 @@ package br.ufu.pdm.ahptopsis.domain.engine
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -164,5 +165,39 @@ class AhpEngineTest {
         assertEquals(1.41, result.ri, delta)
         assertEquals(0.0149, result.rc, delta)
         assertTrue(result.consistent)
+    }
+
+    // ---------- suggestFix (RF21) ----------
+
+    @Test
+    fun suggestFix_consistentSliders_returnsNull() {
+        assertNull(AhpEngine.suggestFix(List(10) { 0 }, 5))
+    }
+
+    @Test
+    fun suggestFix_oneExtremeSlider_suggestsChangeThatMakesItConsistent() {
+        // Caso visto no emulador: só o último par no 9 já dá RC = 0,142.
+        val positions = List(9) { 0 } + 8
+        assertFalse(AhpEngine.calculate(AhpEngine.buildMatrix(positions, 5)).consistent)
+
+        val suggestion = AhpEngine.suggestFix(positions, 5)!!
+        val fixed = positions.toMutableList().also { it[suggestion.pairIndex] = suggestion.position }
+        val result = AhpEngine.calculate(AhpEngine.buildMatrix(fixed, 5))
+
+        assertTrue(result.consistent)
+        assertEquals(result.rc, suggestion.rc, delta)
+    }
+
+    @Test
+    fun suggestFix_contradictoryTriangle_pointsToOneOfThePairs() {
+        // A 9× B, B 9× C, mas C 9× A: nenhuma mudança sozinha deixa consistente,
+        // então sugere a que mais reduz o RC.
+        val positions = listOf(8, -8, 8)
+        val before = AhpEngine.calculate(AhpEngine.buildMatrix(positions, 3)).rc
+
+        val suggestion = AhpEngine.suggestFix(positions, 3)!!
+
+        assertTrue(suggestion.pairIndex in 0..2)
+        assertTrue(suggestion.rc < before)
     }
 }

@@ -135,7 +135,7 @@ private fun CriterionRow(criterion: Criterion, value: Double?) {
         }
         Text(
             text = if (value != null) {
-                stringResource(R.string.label_criterion_value, Formatters.decimal(value, 2), criterion.unit)
+                Formatters.withUnit(value, criterion.unit)
             } else {
                 "—"
             },

@@ -160,7 +160,7 @@ private fun DecisionMatrixCard(category: Category, products: List<Product>, adju
                             val value = adjustedScores["${product.id}|${criterion.id}"]?.toDouble()
                                 ?: product.values[criterion.id]
                             TableCell(
-                                text = if (value != null) Formatters.decimal(value, 2) else "—",
+                                text = if (value != null) Formatters.number(value) else "—",
                                 width = 88.dp
                             )
                         }

@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -38,6 +39,7 @@ import br.ufu.pdm.ahptopsis.R
 import br.ufu.pdm.ahptopsis.domain.engine.AhpEngine
 import br.ufu.pdm.ahptopsis.domain.model.AhpResult
 import br.ufu.pdm.ahptopsis.domain.model.Criterion
+import br.ufu.pdm.ahptopsis.domain.model.SliderSuggestion
 import br.ufu.pdm.ahptopsis.ui.components.CriterionTypeIndicator
 import br.ufu.pdm.ahptopsis.ui.components.MetricTile
 import br.ufu.pdm.ahptopsis.ui.components.PrimaryButton
@@ -70,6 +72,7 @@ fun AhpScreen(viewModel: DecisionViewModel, onBack: () -> Unit, onNext: () -> Un
     val criteria = category?.criteria.orEmpty()
     val positions by viewModel.sliderPositions.collectAsStateWithLifecycle()
     val result by viewModel.ahpResult.collectAsStateWithLifecycle()
+    val suggestion by viewModel.suggestion.collectAsStateWithLifecycle()
     val pairs = remember(criteria) { buildPairs(criteria.size) }
 
     Scaffold(
@@ -78,6 +81,17 @@ fun AhpScreen(viewModel: DecisionViewModel, onBack: () -> Unit, onNext: () -> Un
                 title = stringResource(R.string.screen_title_ahp),
                 onBack = onBack,
                 step = 2
+            )
+        },
+        // RC e botão de avançar sempre visíveis, para o usuário ver o efeito de cada slider.
+        bottomBar = {
+            ConsistencyBar(
+                criteria = criteria,
+                pairs = pairs,
+                result = result,
+                suggestion = suggestion,
+                onApplySuggestion = viewModel::applySuggestion,
+                onNext = onNext
             )
         },
         containerColor = SurfaceGray
@@ -101,7 +115,17 @@ fun AhpScreen(viewModel: DecisionViewModel, onBack: () -> Unit, onNext: () -> Un
 
             pairs.forEachIndexed { index, (i, j) ->
                 val position = positions.getOrElse(index) { 0 }
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                val highlighted = suggestion?.pairIndex == index // RF21
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = if (highlighted) {
+                        Modifier
+                            .border(2.dp, StatusRed, MaterialTheme.shapes.medium)
+                            .padding(12.dp)
+                    } else {
+                        Modifier
+                    }
+                ) {
                     Text(
                         stringResource(R.string.label_comparison_of, index + 1, pairs.size),
                         style = MaterialTheme.typography.bodySmall,
@@ -113,6 +137,13 @@ fun AhpScreen(viewModel: DecisionViewModel, onBack: () -> Unit, onNext: () -> Un
                         position = position,
                         onPositionChange = { viewModel.setSlider(index, it) }
                     )
+                    if (highlighted) {
+                        Text(
+                            stringResource(R.string.label_suggestion_here),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = StatusRed
+                        )
+                    }
                 }
             }
 
@@ -123,11 +154,6 @@ fun AhpScreen(viewModel: DecisionViewModel, onBack: () -> Unit, onNext: () -> Un
                 ConsistencyAlert(result = currentResult)
             }
 
-            PrimaryButton(
-                text = stringResource(R.string.action_advance_to_evaluation),
-                onClick = onNext,
-                enabled = currentResult == null || currentResult.consistent // RF10
-            )
             SecondaryButton(stringResource(R.string.action_back), onClick = onBack)
         }
     }
@@ -207,6 +233,61 @@ private fun ConsistencyAlert(result: AhpResult) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+        }
+    }
+}
+
+/**
+ * Barra fixa no rodapé: RC atual, e, se RC > 0,10, qual comparação revisar com a sugestão
+ * de ajuste (RF21) e um botão para aplicá-la. O botão de avançar só libera com RC ≤ 0,10 (RF10).
+ */
+@Composable
+private fun ConsistencyBar(
+    criteria: List<Criterion>,
+    pairs: List<Pair<Int, Int>>,
+    result: AhpResult?,
+    suggestion: SliderSuggestion?,
+    onApplySuggestion: () -> Unit,
+    onNext: () -> Unit
+) {
+    val consistent = result == null || result.consistent
+    Surface(color = SurfaceWhite, shadowElevation = 8.dp) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            if (result != null) {
+                Text(
+                    text = stringResource(
+                        if (consistent) R.string.label_rc_bar_ok else R.string.label_rc_bar_bad,
+                        Formatters.decimal(result.rc, 3)
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (consistent) StatusGreen else StatusRed
+                )
+            }
+            if (!consistent && suggestion != null) {
+                val (i, j) = pairs[suggestion.pairIndex]
+                Text(
+                    text = stringResource(
+                        R.string.label_suggestion_body,
+                        suggestion.pairIndex + 1,
+                        pairPhrase(criteria[i].name, criteria[j].name, suggestion.position),
+                        Formatters.decimal(suggestion.rc, 3)
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                SecondaryButton(stringResource(R.string.action_apply_suggestion), onClick = onApplySuggestion)
+            }
+            PrimaryButton(
+                text = stringResource(R.string.action_advance_to_evaluation),
+                onClick = onNext,
+                enabled = consistent // RF10
+            )
         }
     }
 }

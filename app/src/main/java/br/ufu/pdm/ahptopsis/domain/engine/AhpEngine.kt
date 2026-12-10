@@ -1,6 +1,7 @@
 package br.ufu.pdm.ahptopsis.domain.engine
 
 import br.ufu.pdm.ahptopsis.domain.model.AhpResult
+import br.ufu.pdm.ahptopsis.domain.model.SliderSuggestion
 import kotlin.math.abs
 import kotlin.math.pow
 
@@ -92,6 +93,42 @@ object AhpEngine {
             rc = rc,
             consistent = rc <= CONSISTENCY_LIMIT
         )
+    }
+
+    /**
+     * RF21: aponta a comparação que mais contradiz as outras. Testa cada slider em cada
+     * posição, mudando um de cada vez. Prefere a menor mudança que deixa o RC ≤ 0,10; se
+     * nenhuma mudança sozinha resolve, sugere a que mais reduz o RC. Devolve null se o
+     * conjunto atual já é consistente.
+     */
+    fun suggestFix(positions: List<Int>, n: Int): SliderSuggestion? {
+        if (calculate(buildMatrix(positions, n)).consistent) return null
+
+        var best: SliderSuggestion? = null
+        var bestFixes = false
+        var bestDistance = Int.MAX_VALUE
+        for (pairIndex in positions.indices) {
+            val current = positions[pairIndex]
+            for (position in MIN_POSITION..MAX_POSITION) {
+                if (position == current) continue
+                val changed = positions.toMutableList().also { it[pairIndex] = position }
+                val rc = calculate(buildMatrix(changed, n)).rc
+                val fixes = rc <= CONSISTENCY_LIMIT
+                val distance = abs(position - current)
+                val better = when {
+                    best == null -> true
+                    fixes != bestFixes -> fixes
+                    fixes -> distance < bestDistance || (distance == bestDistance && rc < best.rc)
+                    else -> rc < best.rc
+                }
+                if (better) {
+                    best = SliderSuggestion(pairIndex, position, rc)
+                    bestFixes = fixes
+                    bestDistance = distance
+                }
+            }
+        }
+        return best
     }
 
     private fun validate(matrix: Array<DoubleArray>) {

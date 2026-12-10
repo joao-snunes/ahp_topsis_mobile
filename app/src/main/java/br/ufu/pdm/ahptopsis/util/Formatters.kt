@@ -21,6 +21,18 @@ object Formatters {
         return format.format(value)
     }
 
+    /** Característica ou nota sem casas desnecessárias: 15.035, 1,24, 14,5, 9. */
+    fun number(value: Double): String {
+        val format = NumberFormat.getNumberInstance(ptBR)
+        format.minimumFractionDigits = 0
+        format.maximumFractionDigits = 2
+        return format.format(value)
+    }
+
+    /** Valor com a unidade do critério; preço vira moeda ("R$ 12.999,00"). */
+    fun withUnit(value: Double, unit: String): String =
+        if (unit == "R$") currency(value) else "${number(value)} $unit"
+
     /** Formata uma fração (0 a 1, como os pesos do AHP) como percentual, ex.: "42,3%". */
     fun percent(fraction: Double, decimals: Int = 1): String {
         val format = NumberFormat.getPercentInstance(ptBR)

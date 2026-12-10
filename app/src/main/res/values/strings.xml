@@ -68,7 +68,6 @@
 
     <!-- Detalhe do produto (RF06) -->
     <string name="label_characteristics_section">Características técnicas</string>
-    <string name="label_criterion_value">%1$s %2$s</string>
     <string name="label_no_categories">Nenhuma categoria disponível.</string>
     <string name="label_info_general_title">Informações gerais</string>
     <string name="label_brand_row">Marca</string>
@@ -175,5 +174,12 @@
 
     <!-- Produtos (RF05), redesenho conforme o Figma -->
     <string name="label_products_count">%1$d produtos nesta categoria</string>
-    <string name="label_products_intro_body">Todos participam da comparação. Toque em um produto para ver os detalhes.</string>
+    <string name="label_products_intro_body">Desmarque os produtos que não quer comparar (pelo menos 2 ficam marcados). Toque em um produto para ver os detalhes.</string>
+
+    <!-- Pesos AHP: barra fixa de consistência e sugestão de ajuste (RF10, RF21) -->
+    <string name="label_rc_bar_ok">RC = %1$s · comparações coerentes</string>
+    <string name="label_rc_bar_bad">RC = %1$s · acima de 0,10, revise as comparações</string>
+    <string name="label_suggestion_body">A comparação %1$d é a que mais contradiz as outras. Sugestão: %2$s (RC passa a %3$s).</string>
+    <string name="label_suggestion_here">Esta comparação é a que mais contradiz as outras.</string>
+    <string name="action_apply_suggestion">Aplicar sugestão</string>
 </resources>

@@ -10,6 +10,7 @@ import br.ufu.pdm.ahptopsis.domain.engine.TopsisEngine
 import br.ufu.pdm.ahptopsis.domain.model.AhpResult
 import br.ufu.pdm.ahptopsis.domain.model.Category
 import br.ufu.pdm.ahptopsis.domain.model.Product
+import br.ufu.pdm.ahptopsis.domain.model.SliderSuggestion
 import br.ufu.pdm.ahptopsis.domain.model.TopsisResult
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -47,6 +48,10 @@ class DecisionViewModel : ViewModel() {
     // RF09/RF10: recalculado a cada mudança de slider.
     private val _ahpResult = MutableStateFlow<AhpResult?>(null)
     val ahpResult: StateFlow<AhpResult?> = _ahpResult.asStateFlow()
+
+    // RF21: quando RC > 0,10, a comparação que mais contradiz as outras e a posição sugerida.
+    private val _suggestion = MutableStateFlow<SliderSuggestion?>(null)
+    val suggestion: StateFlow<SliderSuggestion?> = _suggestion.asStateFlow()
 
     // Chave "produtoId|criterioId" -> nota ajustada pelo usuário (RF12). Só os critérios
     // "editable" têm entrada aqui; os demais usam a nota/característica de referência do JSON.
@@ -111,6 +116,12 @@ class DecisionViewModel : ViewModel() {
         recalculateAhp()
     }
 
+    /** RF21: move o slider apontado para a posição sugerida. */
+    fun applySuggestion() {
+        val s = _suggestion.value ?: return
+        setSlider(s.pairIndex, s.position)
+    }
+
     /** Ajusta a nota subjetiva (1 a 10) de um critério "editable" para um produto (RF12, RF13). */
     fun setScore(productId: String, criterionId: String, score: Int) {
         require(score in 1..10) { "A nota deve ser um número inteiro de 1 a 10 (RF13)." }
@@ -143,6 +154,7 @@ class DecisionViewModel : ViewModel() {
     private fun resetEvaluation() {
         _sliderPositions.value = List(pairCount(selectedCategory?.criteria?.size ?: 0)) { 0 }
         _ahpResult.value = null
+        _suggestion.value = null
         _adjustedScores.value = emptyMap()
         topsisResult = null
         _selectedProductIds.value = selectedCategory?.products.orEmpty().map { it.id }.toSet()
@@ -155,6 +167,7 @@ class DecisionViewModel : ViewModel() {
         val positions = _sliderPositions.value
         if (n < 2 || positions.size != pairCount(n)) return
         _ahpResult.value = AhpEngine.calculate(AhpEngine.buildMatrix(positions, n))
+        _suggestion.value = AhpEngine.suggestFix(positions, n)
     }
 
     private fun buildDecisionMatrix(category: Category, products: List<Product>): Array<DoubleArray> =
