@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.ListItem
@@ -18,9 +17,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import br.ufu.pdm.ahptopsis.R
+import br.ufu.pdm.ahptopsis.ui.components.PrimaryButton
 import br.ufu.pdm.ahptopsis.viewmodel.DecisionViewModel
+import br.ufu.pdm.ahptopsis.viewmodel.LoadErrorType
 import br.ufu.pdm.ahptopsis.viewmodel.LoadState
 
 /** RF04: lista as categorias disponíveis; também mostra o erro de RF03/RF24 se o carregamento falhar. */
@@ -35,14 +38,18 @@ fun CategoriesScreen(viewModel: DecisionViewModel, onCategorySelected: (String) 
                 .padding(padding)
                 .padding(16.dp)
         ) {
-            Text("Categorias", style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.screen_title_categories), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(16.dp))
             when (val current = state) {
                 is LoadState.Loading -> CircularProgressIndicator()
                 is LoadState.Error -> {
-                    Text(current.message)
+                    val message = when (current.type) {
+                        LoadErrorType.NETWORK -> stringResource(R.string.error_network)
+                        LoadErrorType.INVALID_DATA -> stringResource(R.string.error_invalid_data)
+                    }
+                    Text(message)
                     Spacer(Modifier.height(8.dp))
-                    Button(onClick = viewModel::loadCatalog) { Text("Tentar novamente") }
+                    PrimaryButton(stringResource(R.string.action_try_again), onClick = viewModel::loadCatalog)
                 }
                 is LoadState.Success -> {
                     LazyColumn {

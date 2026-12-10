@@ -4,17 +4,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import br.ufu.pdm.ahptopsis.R
+import br.ufu.pdm.ahptopsis.ui.components.PrimaryButton
+import br.ufu.pdm.ahptopsis.ui.components.SecondaryButton
+import br.ufu.pdm.ahptopsis.util.Formatters
 import br.ufu.pdm.ahptopsis.viewmodel.DecisionViewModel
 
 /**
@@ -34,22 +36,22 @@ fun AhpScreen(viewModel: DecisionViewModel, onBack: () -> Unit, onNext: () -> Un
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
-                Text("Pesos AHP", style = MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.screen_title_ahp), style = MaterialTheme.typography.headlineMedium)
                 Spacer(Modifier.height(16.dp))
-                Text("Sliders de comparação par a par entram na T8.")
+                Text(stringResource(R.string.placeholder_ahp_sliders))
                 if (result != null) {
                     Spacer(Modifier.height(8.dp))
-                    Text("RC = ${"%.4f".format(result.rc)}")
+                    Text(stringResource(R.string.label_rc, Formatters.decimal(result.rc, 4)))
                 }
             }
             Column {
-                Button(
+                PrimaryButton(
+                    text = stringResource(R.string.action_advance),
                     onClick = onNext,
-                    enabled = result == null || result.consistent, // RF10
-                    modifier = Modifier.fillMaxWidth()
-                ) { Text("Avançar") }
+                    enabled = result == null || result.consistent // RF10
+                )
                 Spacer(Modifier.height(8.dp))
-                OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Voltar") }
+                SecondaryButton(stringResource(R.string.action_back), onClick = onBack)
             }
         }
     }

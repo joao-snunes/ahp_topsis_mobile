@@ -1,3 +1,54 @@
 <resources>
     <string name="app_name">AHP TOPSIS</string>
+
+    <!-- título do app na Splash -->
+    <string name="app_title">AHP-TOPSIS</string>
+
+    <!-- ações reaproveitadas entre telas (RNF11) -->
+    <string name="action_try_again">Tentar novamente</string>
+    <string name="action_advance">Avançar</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_start_evaluation">Iniciar avaliação</string>
+    <string name="action_process">Processar</string>
+    <string name="action_new_evaluation">Nova avaliação</string>
+    <string name="action_view_calculation_details">Ver detalhes do cálculo</string>
+    <string name="action_view_details">Ver detalhes</string>
+
+    <!-- mensagens de erro (RF03 e RF24) -->
+    <string name="error_network">Não foi possível carregar os dados. Verifique sua conexão com a internet.</string>
+    <string name="error_invalid_data">Os dados dos produtos estão com problema. Tente novamente mais tarde.</string>
+
+    <!-- títulos das telas -->
+    <string name="screen_title_categories">Categorias</string>
+    <string name="screen_title_products">Produtos</string>
+    <string name="screen_title_product_detail">Detalhe do produto</string>
+    <string name="screen_title_ahp">Pesos AHP</string>
+    <string name="screen_title_evaluation">Avaliação</string>
+    <string name="screen_title_summary">Resumo da avaliação</string>
+    <string name="screen_title_ranking">Ranking</string>
+    <string name="screen_title_details">Detalhes do cálculo</string>
+
+    <!-- avisos de esqueleto (telas finais entram nas próximas tasks) -->
+    <string name="placeholder_ahp_sliders">Sliders de comparação par a par entram na T8.</string>
+    <string name="placeholder_evaluation">Características e notas por produto entram na T8.</string>
+    <string name="placeholder_summary">Pesos e matriz de decisão entram na T8.</string>
+
+    <!-- rótulos com valores (RNF12: casas decimais legíveis, vírgula) -->
+    <string name="label_rc">RC = %1$s</string>
+    <string name="label_cc">CC = %1$s</string>
+    <string name="label_source">Fonte: %1$s</string>
+    <string name="label_brand_model">%1$s · %2$s</string>
+    <string name="label_rank_product">%1$dº %2$s</string>
+    <string name="label_ideal_solution">A+ = %1$s</string>
+    <string name="label_anti_ideal_solution">A- = %1$s</string>
+    <string name="label_product_photo_placeholder">Foto</string>
+
+    <string name="label_product_not_found">Produto %1$s não encontrado.</string>
+    <string name="label_all_identical">Todos os produtos são idênticos nos critérios avaliados.</string>
+    <string name="label_process_for_ranking">Processe uma avaliação para ver o ranking.</string>
+    <string name="label_process_for_details">Processe uma avaliação para ver os detalhes.</string>
+
+    <!-- indicação de benefício/custo por critério (RNF11), usada a partir da T8 -->
+    <string name="criterion_type_benefit">Benefício</string>
+    <string name="criterion_type_cost">Custo</string>
 </resources>

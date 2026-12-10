@@ -4,17 +4,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import br.ufu.pdm.ahptopsis.R
+import br.ufu.pdm.ahptopsis.ui.components.PrimaryButton
+import br.ufu.pdm.ahptopsis.ui.components.SecondaryButton
 import br.ufu.pdm.ahptopsis.viewmodel.DecisionViewModel
 
 /** RF11-RF13: características fixas (leitura) e nota subjetiva (1-10) entram na T8. */
@@ -29,14 +30,14 @@ fun EvaluationScreen(viewModel: DecisionViewModel, onBack: () -> Unit, onNext: (
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
-                Text("Avaliação", style = MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.screen_title_evaluation), style = MaterialTheme.typography.headlineMedium)
                 Spacer(Modifier.height(16.dp))
-                Text("Características e notas por produto entram na T8.")
+                Text(stringResource(R.string.placeholder_evaluation))
             }
             Column {
-                Button(onClick = onNext, modifier = Modifier.fillMaxWidth()) { Text("Avançar") }
+                PrimaryButton(stringResource(R.string.action_advance), onClick = onNext)
                 Spacer(Modifier.height(8.dp))
-                OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Voltar") }
+                SecondaryButton(stringResource(R.string.action_back), onClick = onBack)
             }
         }
     }
