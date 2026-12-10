@@ -4,16 +4,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import br.ufu.pdm.ahptopsis.R
+import br.ufu.pdm.ahptopsis.ui.components.SecondaryButton
+import br.ufu.pdm.ahptopsis.util.Formatters
 import br.ufu.pdm.ahptopsis.viewmodel.DecisionViewModel
 
 /** RF17: matriz ponderada, A+, A- e gráfico comparativo dos CC entram na T9. */
@@ -34,21 +36,21 @@ fun DetailsScreen(
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
-                Text("Detalhes do cálculo", style = MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.screen_title_details), style = MaterialTheme.typography.headlineMedium)
                 Spacer(Modifier.height(16.dp))
                 if (result != null) {
-                    Text("A+ = ${result.idealSolution.joinToString { "%.4f".format(it) }}")
-                    Text("A- = ${result.antiIdealSolution.joinToString { "%.4f".format(it) }}")
+                    val ideal = result.idealSolution.joinToString { Formatters.decimal(it, 4) }
+                    val antiIdeal = result.antiIdealSolution.joinToString { Formatters.decimal(it, 4) }
+                    Text(stringResource(R.string.label_ideal_solution, ideal))
+                    Text(stringResource(R.string.label_anti_ideal_solution, antiIdeal))
                 } else {
-                    Text("Processe uma avaliação para ver os detalhes.")
+                    Text(stringResource(R.string.label_process_for_details))
                 }
             }
             Column {
-                OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Voltar") }
+                SecondaryButton(stringResource(R.string.action_back), onClick = onBack)
                 Spacer(Modifier.height(8.dp))
-                OutlinedButton(onClick = onNewEvaluation, modifier = Modifier.fillMaxWidth()) {
-                    Text("Nova avaliação")
-                }
+                SecondaryButton(stringResource(R.string.action_new_evaluation), onClick = onNewEvaluation)
             }
         }
     }
