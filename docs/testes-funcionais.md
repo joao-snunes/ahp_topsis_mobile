@@ -5,6 +5,8 @@ entrega da T10: resultado dos testes de cada requisito e problemas de usabilidad
 
 - **Versão testada:** `main` no commit `188b182` (10/12/2026).
 - **Ambiente:** emulador Android `Medium_Phone_API_37.0` (API 37), com internet.
+- **Tamanhos de tela:** em 13/12/2026 o fluxo completo foi repetido com a tela do emulador em
+  360 × 640 dp (celular pequeno) e 800 × 1280 dp (tablet), além da padrão (411 × 914 dp).
 - **Como cada item foi verificado:**
   - **Emulador:** executado na tela do app;
   - **Unitário:** testes automáticos (`.\gradlew.bat testDebugUnitTest`, 41 testes, todos passando);
@@ -16,7 +18,7 @@ entrega da T10: resultado dos testes de cada requisito e problemas de usabilidad
 | --- | --- | --- | --- |
 | RFs essenciais (21) | 21 | 0 | 0 |
 | RFs desejáveis (3) | 2 (RF20, RF21) | 0 | 1 (RF22) |
-| RNFs (16) | 14 | 2 (RNF03, RNF08) | 0 |
+| RNFs (16) | 15 | 1 (RNF03) | 0 |
 
 ## Requisitos funcionais
 
@@ -58,7 +60,7 @@ entrega da T10: resultado dos testes de cada requisito e problemas de usabilidad
 | RNF05 | JSON remoto com Retrofit e Gson | ✅ | Código | `ApiService` com chamada `suspend` |
 | RNF06 | Erro de carregamento com "Tentar novamente" | ✅ | Emulador | Igual ao RF03 |
 | RNF07 | Manter os dados ao navegar | ✅ | Emulador | Igual ao RF19 |
-| RNF08 | Funcionar na versão mínima e em telas diferentes | ⚠️ Parcial | Código | `minSdk` 26, mas testado só em um emulador (API 37, um tamanho de tela) |
+| RNF08 | Funcionar na versão mínima e em telas diferentes | ✅ | Emulador + Código | Fluxo completo em três tamanhos de tela, sem conteúdo cortado que impeça o uso. O lint do Android não aponta nenhuma API acima do `minSdk` 26 |
 | RNF09 | Código organizado por responsabilidade | ✅ | Código | |
 | RNF10 | Textos em português e claros | ✅ | Emulador | Textos em `strings.xml` |
 | RNF11 | Componentes visuais consistentes | ✅ | Emulador | Cards, botões, etiquetas e cores iguais em todas as telas |
@@ -88,4 +90,5 @@ Problemas encontrados ao usar o app como um usuário comum, e o que foi feito:
 
 - JSON inválido (RF24) e empate de CC (RF23) na tela; os dois estão cobertos por testes de unidade.
 - Limite inferior da nota subjetiva na tela.
-- Outros tamanhos de tela e versões do Android (RNF08).
+- Execução em versões do Android anteriores à API 37; a compatibilidade com o `minSdk` 26 foi
+  conferida pelo lint.
