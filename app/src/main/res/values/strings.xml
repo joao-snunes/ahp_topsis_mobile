@@ -79,6 +79,7 @@
     <!-- descrições de acessibilidade -->
     <string name="cd_product_photo">Foto de %1$s</string>
     <string name="cd_category_icon">Ícone de %1$s</string>
+    <string name="cd_winner_star">Estrela de vencedor</string>
 
     <!-- RF20: seleção de produtos para a comparação -->
     <string name="label_products_selected_count">%1$d selecionados (mínimo 2)</string>

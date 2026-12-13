@@ -21,6 +21,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import br.ufu.pdm.ahptopsis.R
@@ -34,6 +36,7 @@ import br.ufu.pdm.ahptopsis.ui.theme.PrimaryBlue
 import br.ufu.pdm.ahptopsis.ui.theme.PrimaryNavy
 import br.ufu.pdm.ahptopsis.ui.theme.SurfaceGray
 import br.ufu.pdm.ahptopsis.ui.theme.SurfaceWhite
+import br.ufu.pdm.ahptopsis.ui.theme.WinnerGold
 import br.ufu.pdm.ahptopsis.util.Formatters
 import br.ufu.pdm.ahptopsis.viewmodel.DecisionViewModel
 import kotlin.math.max
@@ -91,7 +94,8 @@ fun RankingScreen(
 
 @Composable
 private fun WinnerCard(winners: List<DecisionResult>) {
-    Surface(color = PrimaryNavy, shape = MaterialTheme.shapes.extraLarge) {
+    val starDescription = stringResource(R.string.cd_winner_star)
+    Surface(color = PrimaryNavy, shape = MaterialTheme.shapes.extraLarge, shadowElevation = 8.dp) {
         Column(modifier = Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Surface(color = PrimaryBlue, shape = MaterialTheme.shapes.extraLarge) {
@@ -104,7 +108,15 @@ private fun WinnerCard(winners: List<DecisionResult>) {
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                     )
                 }
-                Text(stringResource(R.string.label_place_n, 1), style = MaterialTheme.typography.titleMedium, color = SurfaceWhite)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "★",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = WinnerGold,
+                        modifier = Modifier.semantics { contentDescription = starDescription }
+                    )
+                    Text(stringResource(R.string.label_place_n, 1), style = MaterialTheme.typography.titleMedium, color = SurfaceWhite)
+                }
             }
             winners.forEach { winner ->
                 ProductPhoto(

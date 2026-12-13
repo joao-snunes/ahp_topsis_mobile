@@ -23,6 +23,7 @@ val StatusOrange = Color(0xFFE58A00) // atenção / Custo
 val StatusOrangeLight = Color(0xFFFFF1DB)
 val StatusRed = Color(0xFFD64545) // erro / RC alto
 val StatusRedLight = Color(0xFFFBE5E5)
+val WinnerGold = Color(0xFFFFC233) // estrela do produto vencedor
 
 // Variante escura (não definida no Figma; derivada mantendo os mesmos tons de destaque)
 val BackgroundDark = Color(0xFF10172A)
